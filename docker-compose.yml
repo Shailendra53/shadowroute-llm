@@ -1,0 +1,18 @@
+services:
+  # THE LATENCY & SECURITY STORE: Handles our semantic cache and token egress limits
+  redis-store:
+    image: redis/redis-stack-server:latest
+    container_name: shadowroute-redis-store
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  # THE TELEMETRY NODE: Listens to our custom gateway proxy performance metrics
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: shadowroute-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    restart: unless-stopped

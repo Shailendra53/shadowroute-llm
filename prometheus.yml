@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 2s # Aggressive sampling for real-time monitoring graphs
+
+scrape_configs:
+  - job_name: 'shadowroute-gateway'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['host.docker.internal:8000'] # Points back to your native macOS FastAPI instance
